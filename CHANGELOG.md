@@ -16,6 +16,10 @@ the notes of the version's GitHub Release.
 - Scene triggers `lock_state_changed` and `lock_offline`, scene actions to lock, unlock and refresh, and a `locks_status` dashboard widget.
 - Manifest texts, documentation and messages in English, French, German and Spanish.
 
+### Fixed
+
+- Manifest: the `client_id` config field uses the `string` type (`text` is not accepted by the store).
+
 ### Removed
 
 - The demonstration devices and the weather example of the template.
