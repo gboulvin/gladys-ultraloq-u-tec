@@ -3,79 +3,97 @@
   "type": "device",
   "name": "Ultraloq (U-tec)",
   "description": {
-    "en": "Serrures Ultraloq",
-    "fr": "Intégration Ultraloq (U-tec) pour Gladys Assistant.",
-    "de": "Ultraloq (U-tec)-Integration für Gladys Assistant.",
-    "es": "Integración de Ultraloq (U-tec) para Gladys Assistant."
+    "en": "Control and monitor your Ultraloq smart locks through the U-tec cloud",
+    "fr": "Pilotez et surveillez vos serrures connectées Ultraloq via le cloud U-tec",
+    "de": "Steuern und überwachen Sie Ihre Ultraloq-Smart-Locks über die U-tec-Cloud",
+    "es": "Controle y supervise sus cerraduras inteligentes Ultraloq vía la nube U-tec"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ultraloq-u-tec:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ultraloq-u-tec/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an application on the U-tec developer portal to get a client ID and a secret, enter them below, save, then click Connect to sign in with your U-tec account.",
+        "fr": "Créez une application sur le portail développeur U-tec pour obtenir un identifiant client et un secret, saisissez-les ci-dessous, enregistrez, puis cliquez sur Connecter pour vous identifier avec votre compte U-tec.",
+        "de": "Erstellen Sie im U-tec-Entwicklerportal eine Anwendung, um Client-ID und Secret zu erhalten, tragen Sie sie unten ein, speichern Sie und klicken Sie auf Verbinden, um sich mit Ihrem U-tec-Konto anzumelden.",
+        "es": "Cree una aplicación en el portal de desarrolladores de U-tec para obtener un ID de cliente y un secreto, introdúzcalos abajo, guarde y haga clic en Conectar para iniciar sesión con su cuenta U-tec."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://doc.api.u-tec.com/",
+          "label": {
+            "en": "U-tec developer portal",
+            "fr": "Portail développeur U-tec",
+            "de": "U-tec-Entwicklerportal",
+            "es": "Portal de desarrolladores U-tec"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "client_id",
+      "type": "text",
+      "label": {
+        "en": "Client ID",
+        "fr": "Identifiant client",
+        "de": "Client-ID",
+        "es": "ID de cliente"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. a1b2c3d4",
+        "fr": "ex. a1b2c3d4",
+        "de": "z. B. a1b2c3d4",
+        "es": "p. ej. a1b2c3d4"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "Client secret",
+        "fr": "Secret client",
+        "de": "Client-Secret",
+        "es": "Secreto de cliente"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "account",
+      "type": "oauth2",
+      "label": {
+        "en": "U-tec account",
+        "fr": "Compte U-tec",
+        "de": "U-tec-Konto",
+        "es": "Cuenta U-tec"
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the locks are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des serrures, en secondes (une minute minimum).",
+        "de": "Wie oft die Schlösser gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las cerraduras, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +103,278 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the U-tec connection",
+        "fr": "Tester la connexion U-tec",
+        "de": "U-tec-Verbindung testen",
+        "es": "Probar la conexión con U-tec"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "lock_state_changed",
+      "label": {
+        "en": "Lock state changed",
+        "fr": "État de la serrure modifié",
+        "de": "Schlossstatus geändert",
+        "es": "Estado de la cerradura cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A lock was locked, unlocked or jammed.",
+        "fr": "Une serrure a été verrouillée, déverrouillée ou bloquée.",
+        "de": "Ein Schloss wurde verriegelt, entriegelt oder blockiert.",
+        "es": "Una cerradura se cerró, se abrió o se atascó."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          }
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "locked",
+              "label": {
+                "en": "Locked",
+                "fr": "Verrouillée",
+                "de": "Verriegelt",
+                "es": "Cerrada"
+              }
+            },
+            {
+              "value": "unlocked",
+              "label": {
+                "en": "Unlocked",
+                "fr": "Déverrouillée",
+                "de": "Entriegelt",
+                "es": "Abierta"
+              }
+            },
+            {
+              "value": "jammed",
+              "label": {
+                "en": "Jammed",
+                "fr": "Bloquée",
+                "de": "Blockiert",
+                "es": "Atascada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Lock name",
+            "fr": "Nom de la serrure",
+            "de": "Schlossname",
+            "es": "Nombre de la cerradura"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lock_offline",
+      "label": {
+        "en": "Lock offline",
+        "fr": "Serrure hors ligne",
+        "de": "Schloss offline",
+        "es": "Cerradura sin conexión"
+      },
+      "description": {
+        "en": "A lock stopped answering to the U-tec cloud.",
+        "fr": "Une serrure ne répond plus au cloud U-tec.",
+        "de": "Ein Schloss antwortet der U-tec-Cloud nicht mehr.",
+        "es": "Una cerradura dejó de responder a la nube de U-tec."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Lock name",
+            "fr": "Nom de la serrure",
+            "de": "Schlossname",
+            "es": "Nombre de la cerradura"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "lock_door",
+      "label": {
+        "en": "Lock a door",
+        "fr": "Verrouiller une porte",
+        "de": "Eine Tür verriegeln",
+        "es": "Cerrar una puerta"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Lock the chosen Ultraloq lock.",
+        "fr": "Verrouille la serrure Ultraloq choisie.",
+        "de": "Verriegelt das gewählte Ultraloq-Schloss.",
+        "es": "Cierra la cerradura Ultraloq elegida."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "locked",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Locked",
+            "fr": "Verrouillée",
+            "de": "Verriegelt",
+            "es": "Cerrada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "unlock_door",
+      "label": {
+        "en": "Unlock a door",
+        "fr": "Déverrouiller une porte",
+        "de": "Eine Tür entriegeln",
+        "es": "Abrir una puerta"
+      },
+      "description": {
+        "en": "Unlock the chosen Ultraloq lock.",
+        "fr": "Déverrouille la serrure Ultraloq choisie.",
+        "de": "Entriegelt das gewählte Ultraloq-Schloss.",
+        "es": "Abre la cerradura Ultraloq elegida."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "locked",
+          "type": "boolean",
+          "label": {
+            "en": "Locked",
+            "fr": "Verrouillée",
+            "de": "Verriegelt",
+            "es": "Cerrada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_locks",
+      "label": {
+        "en": "Refresh the locks",
+        "fr": "Rafraîchir les serrures",
+        "de": "Schlösser aktualisieren",
+        "es": "Actualizar las cerraduras"
+      },
+      "description": {
+        "en": "Read the state of every lock now.",
+        "fr": "Lit l'état de toutes les serrures maintenant.",
+        "de": "Liest den Status aller Schlösser jetzt.",
+        "es": "Lee ahora el estado de todas las cerraduras."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "refreshed",
+          "type": "number",
+          "label": {
+            "en": "Locks refreshed",
+            "fr": "Serrures rafraîchies",
+            "de": "Aktualisierte Schlösser",
+            "es": "Cerraduras actualizadas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "locks_status",
+      "label": {
+        "en": "Locks",
+        "fr": "Serrures",
+        "de": "Schlösser",
+        "es": "Cerraduras"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "State of your locks, with lock and refresh shortcuts.",
+        "fr": "État de vos serrures, avec raccourcis verrouiller et rafraîchir.",
+        "de": "Status Ihrer Schlösser mit Verriegeln- und Aktualisieren-Schaltflächen.",
+        "es": "Estado de sus cerraduras, con accesos para cerrar y actualizar."
+      },
+      "icon": "lock",
+      "action_timeout_seconds": 30
     }
   ]
 }

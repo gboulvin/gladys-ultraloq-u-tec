@@ -1,20 +1,32 @@
 # Ultraloq (U-tec)
 
-Serrures Ultraloq
+Control and monitor your Ultraloq smart locks through the U-tec cloud.
 
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **Ultraloq (U-tec)** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+This integration uses the **U-tec cloud** (no local connection). You need an application on the U-tec developer portal.
 
-## Usage
+1. Enter the **Client ID** and **Client secret** of your application and save.
+2. Click **Connect** on the _U-tec account_ field and sign in with your U-tec account.
+3. Open the **Discovery** tab: your locks appear, add them.
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The _Refresh interval_ sets how often the locks are read (60 s minimum). The _Test the U-tec connection_ button checks the account.
+
+Each lock has a **Lock** feature (locked / unlocked, controllable) and a **Battery** feature (%).
+
+## Scenes and dashboards
+
+**Triggers**: _Lock state changed_ (locked, unlocked or jammed, filterable by lock and state) and _Lock offline_. They are fired when a read sees a change, so after a delay of up to the refresh interval; commands sent from Gladys fire no trigger.
+
+**Actions**: _Lock a door_, _Unlock a door_ and _Refresh the locks_.
+
+**Widget** _Locks_: the state of every lock, a _Lock_ button per lock and a refresh button. Unlocking is not offered on the dashboard.
 
 ## Help
 
