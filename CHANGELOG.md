@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - Ultraloq (U-tec) smart locks through the U-tec cloud (OAuth2): lock/unlock control, battery level and periodic state reads.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices and the weather example of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ultraloq-u-tec/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ultraloq-u-tec/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ultraloq-u-tec/releases/tag/v1.1.0
