@@ -44,7 +44,7 @@
     },
     {
       "key": "client_id",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Client ID",
         "fr": "Identifiant client",
