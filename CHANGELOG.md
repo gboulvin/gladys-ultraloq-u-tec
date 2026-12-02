@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Ultraloq (U-tec) integration, created from the Gladys JavaScript template.
+- Ultraloq (U-tec) smart locks through the U-tec cloud (OAuth2): lock/unlock control, battery level and periodic state reads.
+- Scene triggers `lock_state_changed` and `lock_offline`, scene actions to lock, unlock and refresh, and a `locks_status` dashboard widget.
+- Manifest texts, documentation and messages in English, French, German and Spanish.
+
+### Removed
+
+- The demonstration devices and the weather example of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ultraloq-u-tec/commits/main
